@@ -76,7 +76,7 @@ export default function PreviewPanel() {
     if (isUnlocked) return triggerExport();
     const toastId = toast.loading('Initializing Secure Checkout...');
     try {
-      const res = await fetch('http://localhost:3001/create-order', {
+      const res = await fetch('https://biodata-9uny.onrender.com/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ currency })
