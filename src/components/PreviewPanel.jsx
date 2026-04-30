@@ -92,6 +92,30 @@ export default function PreviewPanel() {
         name: 'BioData Pro',
         description: `Premium Template: ${tpl.name}`,
         order_id: order.orderId,
+        config: {
+          display: {
+            blocks: {
+              upi: {
+                name: 'Pay with UPI (GPay, PhonePe, Paytm)',
+                instruments: [
+                  { method: 'upi' }
+                ]
+              },
+              other: {
+                name: 'Other Options',
+                instruments: [
+                  { method: 'card' },
+                  { method: 'netbanking' },
+                  { method: 'wallet' }
+                ]
+              }
+            },
+            sequence: ['block.upi', 'block.other'],
+            preferences: {
+              show_default_blocks: false
+            }
+          }
+        },
         handler: function () {
           toast.success('Payment Successful! Generating PDF...');
           localStorage.setItem(`downloads_left_${tpl.id}`, '5');
